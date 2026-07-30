@@ -19,10 +19,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Install Gradle
+      - name: Install Gradle 8.5
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gradle
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o /tmp/gradle.zip
+          mkdir -p /opt/gradle
+          unzip -q /tmp/gradle.zip -d /opt/gradle
+          echo "PATH=/opt/gradle/gradle-8.5/bin:$PATH" >> $GITHUB_ENV
+          gradle --version
 
       - name: Generate Gradle Wrapper
         run: |
@@ -31,8 +34,7 @@ jobs:
           cd ..
 
       - name: Build debug APK
-        run: |
-          ./gradlew assembleDebug --no-daemon --stacktrace
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
