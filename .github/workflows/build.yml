@@ -28,10 +28,7 @@ jobs:
           gradle --version
 
       - name: Generate Gradle Wrapper
-        run: |
-          cd app
-          gradle wrapper
-          cd ..
+        run: gradle wrapper
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
